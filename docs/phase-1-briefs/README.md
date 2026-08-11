@@ -32,14 +32,18 @@ o'tkazdi — natija: `docs/reviews/phase-1-security.md` va `phase-1-code.md`.
 KRITIK topilma yo'q; YUQORI darajadagilar tuzatilgan (guardlar global,
 OAuth `state` brauzerga bog'langan, `trust proxy`, web'da `any` taqiqi).
 
-## Faza 1.5 — dizayn (1 terminal, YAKKA)
+## Faza D — dizayn (1 terminal, YAKKA)
 
-| Brif                         | Terminal | Branch             |
-| ---------------------------- | -------- | ------------------ |
-| [07-design.md](07-design.md) | DIZAYN   | `design/phase-1-5` |
+| Brif                         | Terminal | Branch           |
+| ---------------------------- | -------- | ---------------- |
+| [07-design.md](07-design.md) | DIZAYN   | `design/phase-d` |
 
 Parallel emas: `apps/web/**` ning katta qismini qayta yozadi, shuning uchun
 u ishlayotganda boshqa hech kim frontend'ga tegmaydi.
+
+> Faza D aslida Faza 1 ga kirmaydi — brif shu papkada faqat havolalar buzilmasligi
+> uchun turibdi. U ikki bosqichli: avval Claude artifact mockup + Aziz tasdig'i,
+> keyin kod (`docs/PLAN.md` 8.1).
 
 ---
 

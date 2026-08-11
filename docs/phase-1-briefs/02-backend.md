@@ -2,19 +2,17 @@
 
 ## Worktree tayyorlash (asosiy repo'dan)
 
-Windows `cmd.exe` da:
+WSL (Ubuntu, bash) da:
 
-```bat
-cd C:\Users\Aziz\Desktop\kidir
-git worktree add ..\kidir-backend -b feature/phase-1-auth-core main
-cd ..\kidir-backend
+```bash
+cd ~/kidir
+git worktree add ../kidir-backend -b feature/phase-1-auth-core main
+cd ../kidir-backend
 npm install
 npm run generate --workspace=apps/api
-copy ..\kidir\.env .env
+cp ~/kidir/.env .env
 claude
 ```
-
-PowerShell'da oxirgi ikki qatordan biri farq qiladi: `Copy-Item ..\kidir\.env .env`
 
 ## Prompt (shu matnni Claude'ga ber)
 

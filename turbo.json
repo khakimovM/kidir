@@ -38,7 +38,8 @@
       "dependsOn": ["generate", "^build"]
     },
     "api#build": {
-      "dependsOn": ["generate", "^build"]
+      "dependsOn": ["generate", "^build"],
+      "outputs": ["dist/**"]
     },
     "api#dev": {
       "dependsOn": ["generate", "^build"],

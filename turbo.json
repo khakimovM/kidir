@@ -18,6 +18,7 @@
       "dependsOn": ["^build"]
     },
     "dev": {
+      "dependsOn": ["^build"],
       "cache": false,
       "persistent": true
     },
@@ -38,6 +39,11 @@
     },
     "api#build": {
       "dependsOn": ["generate", "^build"]
+    },
+    "api#dev": {
+      "dependsOn": ["generate", "^build"],
+      "cache": false,
+      "persistent": true
     }
   }
 }

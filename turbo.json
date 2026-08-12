@@ -18,6 +18,7 @@
       "dependsOn": ["^build"]
     },
     "dev": {
+      "dependsOn": ["^build"],
       "cache": false,
       "persistent": true
     },
@@ -37,7 +38,13 @@
       "dependsOn": ["generate", "^build"]
     },
     "api#build": {
-      "dependsOn": ["generate", "^build"]
+      "dependsOn": ["generate", "^build"],
+      "outputs": ["dist/**"]
+    },
+    "api#dev": {
+      "dependsOn": ["generate", "^build"],
+      "cache": false,
+      "persistent": true
     }
   }
 }

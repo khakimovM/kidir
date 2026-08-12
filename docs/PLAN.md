@@ -27,7 +27,8 @@ Asosiy raqib: Telegram guruhlari. Javob: "Telegram'da topasiz — lekin kim kafo
   loyiha e'lon+qidiruv+forward, matnli chat (guruh + PM↔Client), deal + yengil milestone (1-5),
   SubShartnoma, escrow (mock), reyting, dispute + moderator paneli, superadmin minimal, landing,
   in-app+email notification.
-- **v1.5:** Telegram-bot notification.
+- **v1.5** (mahsulot versiyasi, faza EMAS — roadmap'dagi "Faza D" bilan aralashtirmang):
+  Telegram-bot notification.
 - **v2:** barcha fayl yuklash (avatar/banner/TZ rasm/chat fayl — Multer lokal, `StorageProvider`
   interfeysi, keyin cloud), video/audio qo'ng'iroq, GitHub OAuth, top-jamoalar algoritmi,
   premium obuna, skill-testlar, MyID KYC, AI yordamchi, apellyatsiya, counter-offer.
@@ -106,6 +107,18 @@ Asosiy raqib: Telegram guruhlari. Javob: "Telegram'da topasiz — lekin kim kafo
   CSRF himoya MAJBURIY: SameSite=Lax + mutation'larda custom header.
 - **7.4:** Prisma ORM, barcha id = UUID v7 (`@default(uuid(7))`).
 
+### 8-blok: Dizayn jarayoni
+
+- **8.1 Dizayn ikki bosqichda:** avval Claude artifact'da to'liq vizual mockup (statik HTML,
+  `apps/web/app/globals.css` tokenlari bilan) — Aziz brauzerda ko'rib tasdiqlaydi — FAQAT
+  shundan keyin `apps/web` ga kod yoziladi. Sabab: kod yozilgach dizaynni qayta ko'rish
+  qimmat, mockup bosqichida variant almashtirish arzon. Tasdiqlangan mockup —
+  spetsifikatsiya; kod undan chetlashsa, sabab hisobotda yoziladi.
+- **8.2 Dizayn fazasi nomi = "Faza D"** (raqam emas, harf). `v1.5` mahsulot versiyasi
+  (Telegram-bot) bilan aralashtirilmaydi. To'liq brief: `docs/phase-1-briefs/07-design.md`.
+- **8.3 Dizayn tili manbai:** `.claude/rules/frontend-design.md` + `globals.css` tokenlari.
+  Mockup ham, kod ham yangi rang/o'lcham o'ylab topmaydi.
+
 ## 3. Dispute taksonomiyasi (D1-D8)
 
 | Kod                                                                                          | Kim         | Holat                                | Qarorlar                                      |
@@ -134,17 +147,18 @@ global config jadvali (komissiya %, limitlar, SLA — DB'da). v2: grafikli anali
 
 ## 5. Roadmap
 
-| Faza | Nima                                                                                              | Vaqt                |
-| ---- | ------------------------------------------------------------------------------------------------- | ------------------- |
-| 0    | Monorepo skelet (npm ws), docker-compose, CI, shared, bazaviy Prisma, design tokenlar             | 1 hafta             |
-| 1    | SMS+email OTP, Google OAuth, onboarding, profillar                                                | 1-2 hafta           |
-| 2    | Jamoa CRUD+taklif, loyiha e'lon+filter+depozit-badge, PM ariza, forward                           | 2 hafta             |
-| 3    | Chat (Socket.IO+Redis), NotificationService+email                                                 | 2 hafta             |
-| 4 ⚠️ | Deal state machine, milestone, SubShartnoma, taqsimot, ledger+balans, MockProvider, BullMQ joblar | 3-4 hafta           |
-| 5    | Dispute oqimi, moderator paneli, audit log, superadmin minimal                                    | 1-2 hafta           |
-| 6    | Reyting, top-jamoalar sort, landing final, Sentry, backup                                         | 1-2 hafta           |
-| 6.5  | Kamida 1 REAL to'lov provayderi integratsiyasi                                                    | provayderga bog'liq |
-| 7    | Yopiq beta: 10-15 jamoa (Mars IT), 5-10 loyiha concierge                                          | davomiy             |
+| Faza | Nima                                                                                                 | Vaqt                |
+| ---- | ---------------------------------------------------------------------------------------------------- | ------------------- |
+| 0    | Monorepo skelet (npm ws), docker-compose, CI, shared, bazaviy Prisma, design tokenlar                | 1 hafta             |
+| 1    | SMS+email OTP, Google OAuth, onboarding, profillar                                                   | 1-2 hafta           |
+| D    | **Dizayn** — Claude artifact mockup (landing, karkas, Faza 2-4 naqshlari) → tasdiq → `apps/web` kodi | 1-2 hafta           |
+| 2    | Jamoa CRUD+taklif, loyiha e'lon+filter+depozit-badge, PM ariza, forward                              | 2 hafta             |
+| 3    | Chat (Socket.IO+Redis), NotificationService+email                                                    | 2 hafta             |
+| 4 ⚠️ | Deal state machine, milestone, SubShartnoma, taqsimot, ledger+balans, MockProvider, BullMQ joblar    | 3-4 hafta           |
+| 5    | Dispute oqimi, moderator paneli, audit log, superadmin minimal                                       | 1-2 hafta           |
+| 6    | Reyting, top-jamoalar sort, landing final, Sentry, backup                                            | 1-2 hafta           |
+| 6.5  | Kamida 1 REAL to'lov provayderi integratsiyasi                                                       | provayderga bog'liq |
+| 7    | Yopiq beta: 10-15 jamoa (Mars IT), 5-10 loyiha concierge                                             | davomiy             |
 
 Parallel action-itemlar (1-fazadan): provayder muzokarasi (hold muddati!), yurist (escrow+
 lokalizatsiya+oferta), Eskiz akkaunt, UZ VPS+DNS, IT Park rezidentligi.

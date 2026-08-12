@@ -1,7 +1,11 @@
 # Davom ettirish qo'llanmasi
 
 > Ishni to'xtatib, keyinroq (ertaga, bir haftadan keyin) qaytganingizda shu fayldan boshlang.
-> Oxirgi yangilanish: 2026-08-07, **Faza 1 tugagan**, Faza 1.5 (dizayn) boshlanishga tayyor.
+> Oxirgi yangilanish: 2026-08-11, **Faza 1 tugagan**, Faza D (dizayn) boshlanishga tayyor.
+
+> **Ish muhiti: WSL (Ubuntu).** 2026-08-11 dan repo `~/kidir` da, barcha buyruqlar `bash` da.
+> Windows'dagi `C:\Users\Aziz\Desktop\kidir` nusxasi faqat zaxira sifatida qoldi — u yerda
+> ishlamang. Windows'ga xos eslatmalar quyida alohida belgilangan.
 
 ---
 
@@ -16,7 +20,7 @@ YUQORI darajadagilari — hammasi `main` da.
 | Faza 1 poydevor | ✅ shared kontraktlar, common qatlam, modul shell'lari             |
 | Faza 1 kod      | ✅ INFRA + BACKEND + FRONTEND yozilgan va `main` ga merge qilingan |
 | Faza 1 sifat    | ✅ 274 test, xavfsizlik auditi + kod review, YUQORI fixlar         |
-| Faza 1.5 dizayn | ⬜ **keyingi qadam** — `docs/phase-1-briefs/07-design.md`          |
+| Faza D dizayn   | ⬜ **keyingi qadam** — `docs/phase-1-briefs/07-design.md`          |
 
 **Testlar:** 256 unit + 24 e2e. `npm run test` va `npm run test:e2e` — ikkalasi
 ham CI'da ishlaydi.
@@ -80,14 +84,17 @@ Qabul qilingan chora (diagnoz emas, himoya):
 
 Eski yiqilgan run'lar (tarix uchun): 30975007112, 30977109697.
 
-### ⚠️ Windows: Smart App Control native modullarni bloklashi mumkin
+### ⚠️ Faqat Windows zaxira nusxasi: Smart App Control native modullarni bloklashi mumkin
+
+WSL'ga o'tgach bu muammo yo'q — eslatma faqat Windows nusxasida ishlashga majbur
+bo'lsangiz kerak bo'ladi.
 
 2026-08-06 da Smart App Control enforcement rejimiga o'tib, `argon2` ning tayyor
 binary'sini blokladi. Alomat aldamchi: `npm install` node-gyp bilan manbadan
 qurishga o'tadi va **"Python topilmadi"** deb yiqiladi — Python o'rnatish yechim
 EMAS. Tekshirish:
 
-```bat
+```bash
 node -e "require('argon2'); console.log('argon2 OK')"
 ```
 
@@ -99,8 +106,8 @@ qayta yoqish uchun Windows reset kerak).
 
 ## 2. Har safar ish boshlashdan oldin
 
-```bat
-cd C:\Users\Aziz\Desktop\kidir
+```bash
+cd ~/kidir
 docker compose up -d
 git pull
 ```
@@ -109,7 +116,7 @@ Baza va Redis ko'tarilganini tekshirish: `docker compose ps` — ikkalasi `healt
 
 Uzoq tanaffusdan keyin qo'shimcha:
 
-```bat
+```bash
 npm install
 npm run generate --workspace=apps/api
 npm run migrate --workspace=apps/api
@@ -123,8 +130,8 @@ Muammo chiqsa → `docs/SETUP.md` dagi 8-bo'lim (muammolar jadvali).
 
 Bu asosiy terminal — merge, hisobot, umumiy fayllar shu yerda.
 
-```bat
-cd C:\Users\Aziz\Desktop\kidir
+```bash
+cd ~/kidir
 claude
 ```
 
@@ -140,25 +147,29 @@ Sening rolingda: `packages/shared/**`, `apps/api/prisma/**`, `app.module.ts`,
 `main.ts`, `package.json`, `docs/**` senga tegishli — feature terminallar bularga
 tegmaydi. Merge'ni ham sen qilasan.
 
-Birinchi vazifa: Faza 1.5 (dizayn) ni boshlash — `docs/phase-1-briefs/07-design.md`.
+Birinchi vazifa: Faza D (dizayn) ni boshlash — `docs/phase-1-briefs/07-design.md`.
 Menga o'zbek tilida javob ber.
 
 ---
 
 ---
 
-## 4. Keyingi qadam — Faza 1.5 (dizayn)
+## 4. Keyingi qadam — Faza D (dizayn)
 
 Yakka terminal, parallel emas: u `apps/web/**` ning katta qismini qayta yozadi,
 shuning uchun ishlayotganda boshqa hech kim frontend'ga tegmaydi.
 
-```bat
-cd C:\Users\Aziz\Desktop\kidir
-git worktree add ..\kidir-design -b design/phase-1-5 main
-cd ..\kidir-design
+**Ikki bosqichda ishlaydi** (PLAN.md 8.1): avval Claude artifact'da to'liq vizual
+mockup — siz linkni brauzerda ochib ko'rasiz va tasdiqlaysiz — FAQAT shundan keyin
+`apps/web` ga kod yoziladi. Tasdiqlamaguningizcha kod yozilmaydi.
+
+```bash
+cd ~/kidir
+git worktree add ../kidir-design -b design/phase-d main
+cd ../kidir-design
 npm install
 npm run generate --workspace=apps/api
-copy ..\kidir\.env .env
+cp ~/kidir/.env .env
 claude
 ```
 
@@ -179,10 +190,10 @@ tozalangan.
 
 Dizayn terminali tugagach xuddi shunday qiling:
 
-```bat
-cd C:\Users\Aziz\Desktop\kidir
-git worktree remove ..\kidir-design
-git branch -d design/phase-1-5
+```bash
+cd ~/kidir
+git worktree remove ../kidir-design
+git branch -d design/phase-d
 git worktree list
 ```
 
@@ -219,9 +230,10 @@ Faza 1 da o'rganilgan ikki narsa:
 
 | Faza | Nima                                                           |
 | ---- | -------------------------------------------------------------- |
-| 1.5  | **Dizayn** — `frontend-design` skill bilan to'liq sayt dizayni |
+| D    | **Dizayn** — Claude artifact mockup → tasdiq → `apps/web` kodi |
 | 2    | Jamoa CRUD + taklif, loyiha e'lon + filter, PM ariza, forward  |
 | 3    | Chat (Socket.IO + Redis), NotificationService + email          |
 | 4 ⚠️ | Deal state machine, milestone, SubShartnoma, ledger, escrow    |
 
-Faza 1.5 (dizayn) — siz aytgan tartib: auth tugagach to'liq dizayn, keyin Faza 2.
+Faza D (dizayn) — siz aytgan tartib: auth tugagach to'liq dizayn, keyin Faza 2.
+Raqam emas, harf: PLAN.md dagi `v1.5` (Telegram-bot) bilan chalkashmasligi uchun.

@@ -1,8 +1,12 @@
-# TERMINAL 7 — DIZAYN (Faza 1.5)
+# TERMINAL 7 — DIZAYN (Faza D)
 
 > Faza 1 tugagach ishlaydi. Bu **yagona** terminal — parallel emas, chunki u
 > `apps/web/**` ning katta qismini qayta yozadi va boshqa hech kim u bilan bir
 > vaqtda ishlay olmaydi.
+
+> **Ish ikki bosqichda** (`docs/PLAN.md` 8.1): **Bosqich A** — Claude artifact'da
+> to'liq vizual mockup, Aziz brauzerda ko'rib tasdiqlaydi. **Bosqich B** — tasdiqlangan
+> mockup `apps/web` ga kod qilib ko'chiriladi. Tasdiqsiz kod yozilmaydi.
 
 ## Nima uchun bu faza alohida
 
@@ -125,15 +129,56 @@ yangi konstanta), ORKESTR ga ayt — o'zing qo'shma.
 - Test: `apps/web` da Vitest. Sahifa testlari majburiy emas, lekin murakkab
   komponent (masalan mobil menyu) uchun yozilsa yaxshi.
 
-## Ishga tushirish
+## Bosqich A — Mockup (artifact), kod YO'Q
 
-```bat
-cd C:\Users\Aziz\Desktop\kidir
-git worktree add ..\kidir-design -b design/phase-1-5 main
-cd ..\kidir-design
+Yuqoridagi "Qamrov" bo'limi shu bosqichda **vizual** bajariladi: `Artifact` tool'i
+bilan sahifalar chop etiladi, Aziz linkni brauzerda ochib ko'radi.
+
+Chop etiladigan mockup'lar:
+
+1. **Landing** — to'liq, 6 bo'lim (yuqoridagi tartibda), haqiqiy o'zbekcha matn bilan.
+   "Lorem ipsum" YO'Q: matn ham shu bosqichda tasdiqlanadi.
+2. **Sayt karkasi** — header (desktop + mobil menyu ochiq holati), footer, 404, 500.
+3. **Auth sahifalari** — mavjud 8 sahifaning sayqallangan ko'rinishi (kamida
+   `kirish`, `royxatdan-otish`, `onboarding` ning bir qadami).
+4. **Faza 2-4 naqsh kutubxonasi** — jamoa kartasi, loyiha e'loni kartasi,
+   deal/milestone timeline, status badge tizimi, dashboard karkasi (sidebar),
+   bo'sh holat va skeleton.
+
+**Qattiq talab — mockup kodga 1:1 ko'chishi kerak.** Shuning uchun mockup
+`apps/web/app/globals.css` dagi aynan shu qiymatlar bilan yoziladi:
+
+- `--accent: #c15f3c` (terrakota), fon `#faf9f5`, dark mode qiymatlari ham
+- Sora (sarlavha) + Inter (matn)
+- Shrift shkalasi **faqat** 12/14/16/20/28/40/56 — boshqa o'lcham yo'q
+- Radius 8px (control) / 12px (card), spacing 4px shkalasi (4,8,12,16,24,32,48,64)
+- Section: 96px desktop / 48px mobile
+
+Yangi rang yoki o'lcham **o'ylab topilmaydi**. Manba: `.claude/rules/frontend-design.md`
+va `apps/web/app/globals.css` — mockup yozishdan oldin ikkalasi ham o'qiladi.
+
+Har mockup mobil va desktop kengligida, hamda dark mode'da ko'rsatiladi.
+
+**TO'XTASH NUQTASI:** Aziz tasdiqlamaguncha `apps/web` ga bitta ham qator
+yozilmaydi. Tasdiq — bu Bosqich B ning yagona ruxsatnomasi.
+
+## Bosqich B — Kod
+
+Tasdiqlangan mockup **spetsifikatsiya**. Kod undan chetlashsa (texnik sabab,
+accessibility, holat boshqaruvi), chetlanish yakuniy hisobotda sabab bilan yoziladi.
+
+Tartib: landing → sayt karkasi → auth sayqali → naqsh kutubxonasi. Har bo'lakdan
+keyin commit + `npm run lint && npm run typecheck` yashil.
+
+### Ishga tushirish (Bosqich B uchun)
+
+```bash
+cd ~/kidir
+git worktree add ../kidir-design -b design/phase-d main
+cd ../kidir-design
 npm install
 npm run generate --workspace=apps/api
-copy ..\kidir\.env .env
+cp ~/kidir/.env .env
 claude
 ```
 
@@ -144,11 +189,17 @@ bo'lsa asosiy papkadan `npm run dev --workspace=apps/api` ni ishlatib turing.
 
 ---
 
-Sen Kidir loyihasining DIZAYN terminalisan (Faza 1.5). Avval `CLAUDE.md`,
+Sen Kidir loyihasining DIZAYN terminalisan (Faza D). Avval `CLAUDE.md`,
 `docs/PLAN.md` (ayniqsa 1-bo'lim: qiymat taklifi), `.claude/rules/frontend-design.md`
 va `docs/phase-1-briefs/07-design.md` (to'liq vazifang) ni o'qi.
 
 `frontend-design` skill'ini ishlat.
+
+Ish IKKI BOSQICHDA. **Bosqich A — mockup, kod yo'q:** `Artifact` bilan to'liq
+vizual mockup chop et (landing, sayt karkasi, auth sahifalari, Faza 2-4 naqsh
+kutubxonasi), men linkni brauzerda ochib ko'raman. Men TASDIQLAMAGUNCHA
+`apps/web` ga bitta ham qator yozma. **Bosqich B — kod:** tasdiqlangan mockup
+spetsifikatsiya, uni Next.js kodiga ko'chirasan.
 
 Qisqacha: sen `apps/web/**` ga egasan, boshqa hech narsaga tegmaysan. Asosiy
 ish — **landing sahifasini noldan yozish** (hozirgisi 25 qatorlik
@@ -166,7 +217,10 @@ topasiz — lekin kim kafolat beradi?". Landing shu savolni berib, escrow +
 milestone + PM javobgarligi bilan javob berishi kerak. Matn o'zbekcha,
 ishonchli, ortiqcha va'dasiz.
 
-MUHIM: har mantiqiy bosqichdan keyin ALBATTA commit qil
+Mockup ham, kod ham `globals.css` tokenlari bilan yoziladi — mockup kodga 1:1
+ko'chishi kerak, shuning uchun artifact'da ham yangi rang/o'lcham o'ylab topma.
+
+MUHIM (Bosqich B): har mantiqiy bosqichdan keyin ALBATTA commit qil
 (`feat(web): ...` formatida). Ishni bo'laklab bajar — avval landing, keyin
 karkas, keyin qolgani — har bo'lakdan keyin `npm run lint && npm run typecheck`
 yashil bo'lsin. Tugagach o'zbekcha hisobot ber: nima qilindi, qanday qarorlar

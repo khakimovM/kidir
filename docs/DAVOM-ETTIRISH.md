@@ -1,7 +1,7 @@
 # Davom ettirish qo'llanmasi
 
 > Ishni to'xtatib, keyinroq (ertaga, bir haftadan keyin) qaytganingizda shu fayldan boshlang.
-> Oxirgi yangilanish: 2026-08-11, **Faza 1 tugagan**, Faza D (dizayn) boshlanishga tayyor.
+> Oxirgi yangilanish: 2026-08-20, **Faza 1 tugagan**, **Faza D / Bosqich A davom etmoqda**.
 
 > **Ish muhiti: WSL (Ubuntu).** 2026-08-11 dan repo `~/kidir` da, barcha buyruqlar `bash` da.
 > Windows'dagi `C:\Users\Aziz\Desktop\kidir` nusxasi faqat zaxira sifatida qoldi — u yerda
@@ -20,7 +20,52 @@ YUQORI darajadagilari — hammasi `main` da.
 | Faza 1 poydevor | ✅ shared kontraktlar, common qatlam, modul shell'lari             |
 | Faza 1 kod      | ✅ INFRA + BACKEND + FRONTEND yozilgan va `main` ga merge qilingan |
 | Faza 1 sifat    | ✅ 274 test, xavfsizlik auditi + kod review, YUQORI fixlar         |
-| Faza D dizayn   | ⬜ **keyingi qadam** — `docs/phase-1-briefs/07-design.md`          |
+| Faza D dizayn   | 🟡 **davom etmoqda** — Bosqich A (mockup), pastda 1.1-bo'lim       |
+
+### 1.1 Faza D, Bosqich A — qayerda to'xtadik (2026-08-20)
+
+Mockup bosqichi davom etmoqda. Kod hali yozilmagan — `apps/web/**` tegilmagan.
+
+**Chop etilgan variantlar** (claude.ai artifact, hammasi tirik):
+
+| Variant | Nima                                                          | Havola (`claude.ai/code/artifact/<id>`) |
+| ------- | ------------------------------------------------------------- | --------------------------------------- |
+| A       | Telegram taqqoslashi ustiga qurilgan landing                  | `9301222c-9996-4f5e-8da3-394edc93e836`  |
+| B       | Escrow oqimi ustiga qurilgan landing                          | `bb610e23-0b87-4beb-9675-e5a726bb8e7b`  |
+| v2      | B + izometrik SVG + yozishma animatsiyasi + light/dark toggle | `921f3f6e-d3a8-45b0-a7af-5bf9784086b7`  |
+| video   | hero foni Veo klipi (sinov)                                   | `6c7f5060-380f-4029-a1b0-09760f7f61f2`  |
+| rasm    | hero'da Nano Banana rasmi, foni shaffof qilingan              | `07726ce1-db38-4c0c-ac1b-816b0bd2de7f`  |
+| v3      | qayta ishlangan dizayn: yangi palitra, editorial tuzilma      | `aac5f6f9-46d7-4591-ab00-b74dc751ab5e`  |
+
+**Qabul qilingan qarorlar:**
+
+- **B yo'nalishi** tanlandi (escrow mexanizmi hikoyaning o'zagi), A dagi guruh
+  yozishmasi unga ko'chirildi va animatsiya bilan berildi.
+- Palitra avval Woorkroom CRM faylidan **o'lchandi** (PNG piksel tahlili), keyin v3 da
+  qayta tuzildi: light `#fcfcfb` / `#174fa8` / `#14161a`, dark `#111214` / `#7ba6e8`.
+  Har juftlik WCAG bo'yicha tekshirilgan — hammasi AA yoki AAA.
+- Video yo'nalishi **yopildi**: oq fon pishirilgani uchun dark rejimda ishlamaydi,
+  hajmi rasmdan 24 barobar katta.
+- Hero vizuali — Nano Banana rasmi, foni unmatting bilan shaffof qilingan,
+  ranglari HSL'da palitraga moslashtirilgan, WebP alfa bilan 87 KB.
+
+**Ochiq masala:** v3 dan keyin Aziz dizaynni **yana boshidan** qilishni so'radi —
+Claude Design orqali referens rasmlar berib, o'shalarga moslab qurish rejalashtirilgan.
+
+**Ish fayllari:** `~/kidir-design/` (repo'dan tashqarida) — `fonts.css` (Sora+Inter
+data URI), `escrow3.png` / `escrow-tuned.png` / `esc-final.webp` (illyustratsiya),
+`woorkroom.png` (palitra manbasi), uchta landing manbasi, `veo-prompt.md`, `gen.py`.
+
+**Manba fayllar:** Windows Desktop'da — `A_calm_minimal_isometric_moti.mp4` (Veo klipi),
+`Gemini_Generated_Image_u0wcx2u0wcx2u0wc.jpg` (Nano Banana rasmi).
+
+**Sozlangan asboblar** (hammasi doimiy, qayta sozlash shart emas):
+
+- **Figma MCP** — ulangan va autentifikatsiya qilingan (`claude mcp list` bilan tekshiring)
+- **`ui-ux-pro-max`** plagini — o'rnatilgan (`nextlevelbuilder/ui-ux-pro-max-skill`)
+- **`ffmpeg`** — tizimga o'rnatilgan (rasm/video quvuri uchun kerak)
+- **Gemini kaliti** — `~/.config/gemini.key`. ⚠️ Rasm modellarida bepul tarif **nol**:
+  billing yoqilmaguncha generatsiya ishlamaydi, matn modellari ishlaydi.
 
 **Testlar:** 256 unit + 24 e2e. `npm run test` va `npm run test:e2e` — ikkalasi
 ham CI'da ishlaydi.
